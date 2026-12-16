@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vansh Berwal — Machine Learning Portfolio | Future Sales Prediction</title>
+  <meta
+    name="description"
+    content="Portfolio of Vansh Berwal (Faridabad, India) featuring an interactive Future Sales Prediction Machine Learning studio built with Multiple Linear Regression (OLS)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Vansh Berwal Home">
+        <span class="brand-mark">VB</span>
+        <span class="brand-stack">
+          <span class="brand-text">Vansh Berwal</span>
+          <span class="brand-sub">Faridabad, India</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="#project" data-nav="project">ML Project</a>
+        <a href="#visualizations" data-nav="visualizations">Diagnostics</a>
+        <a href="#data-studio" data-nav="data-studio">Live Trainer</a>
+        <a href="#forecast-lab" data-nav="forecast-lab">Forecast Lab</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a href="#forecast-lab" class="btn btn-sm btn-primary">Forecast Lab</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-row">
+            <span class="eyebrow">
+              <span class="pulse-dot"></span>
+              Faridabad, India · Machine Learning &amp; Predictive Modeling
+            </span>
+          </div>
+          <h1>
+            Hi, I'm <span class="gradient-text">Vansh Berwal</span>.<br />
+            Building interpretable ML models for future sales growth.
+          </h1>
+          <p class="hero-lead">
+            I engineer transparent, mathematically grounded forecasting pipelines in Python.
+            Explore my interactive <strong>Future Sales Prediction Studio</strong>—powered by
+            Ordinary Least Squares (OLS) Multiple Linear Regression with chronological validation,
+            live browser retraining, scenario comparison, and real-time budget sensitivity analysis.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#forecast-lab" class="btn btn-primary">Launch Forecast Lab →</a>
+            <a href="#data-studio" class="btn btn-secondary">Retrain Model Live</a>
+            <button type="button" id="hero-copy-email" class="btn btn-ghost">
+              Copy Email: <span class="mono">berwalvansh498@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="hero-tags">
+            <span>Python &amp; NumPy</span>
+            <span>Pandas</span>
+            <span>Linear Regression (OLS)</span>
+            <span>Time-Series Validation</span>
+            <span>Interactive Analytics</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Featured Model Summary">
+          <div class="panel-header">
+            <div>
+              <span class="panel-kicker">LIVE MODEL ENGINE</span>
+              <h2>Future Sales Predictor</h2>
+            </div>
+            <span class="status-pill" id="model-source-badge">Python Baseline</span>
+          </div>
+
+          <div class="kpi-grid" id="hero-kpis">
+            <div class="kpi-card">
+              <span class="kpi-label">Train R² Score</span>
+              <strong class="kpi-value" id="kpi-train-r2">0.9817</strong>
+              <span class="kpi-sub" id="kpi-train-count">48 historical months</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Test R² Score</span>
+              <strong class="kpi-value accent-sky" id="kpi-test-r2">0.8697</strong>
+              <span class="kpi-sub" id="kpi-test-count">12 out-of-time months</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Test MAE</span>
+              <strong class="kpi-value accent-emerald" id="kpi-test-mae">$4.60k</strong>
+              <span class="kpi-sub" id="kpi-test-mape">1.83% MAPE</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Forecast Horizon</span>
+              <strong class="kpi-value accent-amber" id="kpi-horizon">6 Months</strong>
+              <span class="kpi-sub">95% prediction interval</span>
+            </div>
+          </div>
+
+          <div class="equation-box">
+            <div class="eq-header">
+              <span class="eq-label">Fitted OLS Regression Equation</span>
+              <button type="button" id="copy-eq-btn" class="text-btn">Copy</button>
+            </div>
+            <code id="hero-equation">ŷ = 37.03 + 0.84·Month + 1.97·TV + 1.97·Digital + 1.75·Disc + 31.41·Season</code>
+          </div>
+
+          <div class="quick-links-bar">
+            <a href="#visualizations">View Diagnostics ↓</a>
+            <a href="mailto:berwalvansh498@gmail.com">berwalvansh498@gmail.com</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured ML Project Section -->
+    <section id="project" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">FEATURED CASE STUDY</span>
+          <h2>Future Sales Prediction Model with Linear Regression</h2>
+          <p>
+            Forecasting monthly revenue before committing marketing budgets across TV, digital
+            channels, and promotional discounts—solved analytically via Ordinary Least Squares.
+          </p>
+        </div>
+
+        <div class="pipeline-grid reveal">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Multi-Signal Dataset</h3>
+            <p>
+              60 monthly records tracking <code>month_index</code>, <code>tv_ad_spend_k</code>,
+              <code>digital_ad_spend_k</code>, <code>discount_pct</code>, and cyclical
+              <code>seasonality_index</code>.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Chronological 80/20 Split</h3>
+            <p>
+              Time-ordered holdout (first 48 months training, final 12 months unseen test) ensures
+              honest forward evaluation with zero data leakage.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Analytical OLS Solver</h3>
+            <p>
+              Solves the Normal Equation <code>(XᵀX)⁻¹Xᵀy</code> in Python (<code>np.linalg.lstsq</code>)
+              and live in-browser via Gaussian elimination.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>6-Month Forecast + CI</h3>
+            <p>
+              Generates <code>2027-01</code> to <code>2027-06</code> predictions with 95% confidence
+              bands derived from residual standard error <code>±1.96σ</code>.
+            </p>
+          </article>
+        </div>
+
+        <div class="two-col-info reveal">
+          <div class="card">
+            <div class="card-head">
+              <h3>Model Evaluation Metrics</h3>
+              <span class="badge">Chronological Validation</span>
+            </div>
+            <div class="metrics-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Train Split</th>
+                    <th>Test Split</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Learned Feature Weights</h3>
+              <span class="badge">OLS Coefficients</span>
+            </div>
+            <div id="coef-bars" class="coef-bars"></div>
+            <p class="card-note">
+              Intercept <code id="coef-intercept">β₀ = 37.0269</code> ($k baseline). Residual std
+              <code id="coef-rse">σ = 4.0282</code> ($k) defines the 95% prediction margin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Visualizations -->
+    <section id="visualizations" class="section section-alt">
+      <div class="container">
+        <div class="section-head row-between reveal">
+          <div>
+            <span class="section-kicker">MODEL DIAGNOSTICS</span>
+            <h2>Interactive Time-Series, Parity &amp; Residual Analysis</h2>
+            <p>Hover any point to inspect monthly marketing inputs, predictions, and error residuals.</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="Chart range filter">
+            <button type="button" class="chip active" data-range="all">Full Timeline</button>
+            <button type="button" class="chip" data-range="recent">Test + Forecast</button>
+          </div>
+        </div>
+
+        <div class="charts-layout reveal">
+          <div class="card chart-card chart-wide">
+            <div class="card-head">
+              <h3>Sales Revenue Timeline &amp; 6-Month Future Forecast ($k)</h3>
+              <div class="legend">
+                <span><i class="dot dot-actual"></i> Actual Sales</span>
+                <span><i class="dot dot-pred"></i> OLS Fit</span>
+                <span><i class="dot dot-forecast"></i> Future Forecast (95% CI)</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="timeline-chart" class="chart-svg" viewBox="0 0 920 360" role="img" aria-label="Historical and Future Sales Forecast Chart"></svg>
+              <div id="timeline-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Diagnostic Plot</h3>
+              <div class="mini-tabs" role="tablist" aria-label="Diagnostic plot view">
+                <button type="button" class="tab-btn active" data-diag="scatter">Actual vs Predicted</button>
+                <button type="button" class="tab-btn" data-diag="residuals">Residual Errors</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="diag-chart" class="chart-svg" viewBox="0 0 460 330" role="img" aria-label="Regression Diagnostic Chart"></svg>
+              <div id="diag-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>6-Month Forecast Schedule</h3>
+              <span class="badge">2027 H1 Projection</span>
+            </div>
+            <div class="forecast-table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>TV / Digital</th>
+                    <th>Season</th>
+                    <th>Predicted</th>
+                    <th>95% Range</th>
+                  </tr>
+                </thead>
+                <tbody id="forecast-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live In-Browser OLS Data Studio & Retrainer -->
+    <section id="data-studio" class="section">
+      <div class="container">
+        <div class="section-head row-between reveal">
+          <div>
+            <span class="section-kicker">LIVE ML WORKBENCH</span>
+            <h2>Dataset Explorer &amp; In-Browser OLS Retraining</h2>
+            <p>
+              Filter the dataset, add a new monthly sales observation, or upload your own CSV
+              to re-solve Ordinary Least Squares live and update every metric &amp; chart.
+            </p>
+          </div>
+          <div class="studio-actions">
+            <label class="btn btn-sm btn-secondary file-btn">
+              Upload CSV
+              <input type="file" id="csv-upload" accept=".csv" hidden />
+            </label>
+            <button type="button" id="download-csv-btn" class="btn btn-sm btn-secondary">Export CSV</button>
+            <button type="button" id="download-json-btn" class="btn btn-sm btn-secondary">Export Model JSON</button>
+            <button type="button" id="reset-model-btn" class="btn btn-sm btn-ghost">Reset Baseline</button>
+          </div>
+        </div>
+
+        <div class="studio-grid reveal">
+          <div class="card">
+            <div class="card-head">
+              <h3>Add Monthly Observation &amp; Retrain</h3>
+              <span class="badge">Real-Time Matrix Solver</span>
+            </div>
+            <form id="add-row-form" class="add-row-form">
+              <div class="form-row-grid">
+                <label>
+                  <span>Date (YYYY-MM)</span>
+                  <input type="text" id="new-date" value="2027-01" pattern="\d{4}-\d{2}" required />
+                </label>
+                <label>
+                  <span>TV Spend ($k)</span>
+                  <input type="number" id="new-tv" step="0.1" min="0" value="34.5" required />
+                </label>
+                <label>
+                  <span>Digital Spend ($k)</span>
+                  <input type="number" id="new-digital" step="0.1" min="0" value="33.8" required />
+                </label>
+                <label>
+                  <span>Discount (%)</span>
+                  <input type="number" id="new-discount" step="0.1" min="0" max="60" value="10.5" required />
+                </label>
+                <label>
+                  <span>Seasonality</span>
+                  <input type="number" id="new-season" step="0.01" min="0.5" max="2.0" value="1.11" required />
+                </label>
+                <label>
+                  <span>Actual Sales ($k)</span>
+                  <input type="number" id="new-sales" step="0.1" min="0" value="272.4" required />
+                </label>
+              </div>
+              <div class="add-row-footer">
+                <button type="submit" class="btn btn-primary">Append Row &amp; Retrain OLS</button>
+                <span class="form-hint">Solves <code>θ = (XᵀX)⁻¹Xᵀy</code> across all records immediately.</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Dataset Explorer (<span id="dataset-count">60</span> rows)</h3>
+              <div class="explorer-controls">
+                <input type="search" id="dataset-search" class="search-input" placeholder="Filter date (e.g. 2026)..." />
+                <select id="dataset-filter" class="select-input" aria-label="Filter split">
+                  <option value="all">All Splits</option>
+                  <option value="train">Train Only</option>
+                  <option value="test">Test Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="explorer-table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Split</th>
+                    <th>TV ($k)</th>
+                    <th>Digital ($k)</th>
+                    <th>Disc %</th>
+                    <th>Season</th>
+                    <th>Actual ($k)</th>
+                    <th>Pred ($k)</th>
+                  </tr>
+                </thead>
+                <tbody id="dataset-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Forecast Lab -->
+    <section id="forecast-lab" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">INTERACTIVE SIMULATOR</span>
+          <h2>Live Future Sales Forecast Lab &amp; Scenario Comparator</h2>
+          <p>
+            Tune marketing spend, discounting, and seasonal demand. Pin a baseline as
+            <strong>Scenario A</strong> to compare revenue lift and ROAS against any alternative budget.
+          </p>
+        </div>
+
+        <div class="lab-grid reveal">
+          <div class="card lab-inputs">
+            <div class="card-head">
+              <h3>Scenario Parameters</h3>
+              <div class="preset-row">
+                <button type="button" class="chip preset-btn" data-preset="baseline">Q1 Baseline</button>
+                <button type="button" class="chip preset-btn" data-preset="holiday">Q4 Peak</button>
+                <button type="button" class="chip preset-btn" data-preset="digital">Digital Scale</button>
+                <button type="button" class="chip preset-btn" data-preset="lean">Lean Budget</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-month">Forecast Month Index</label>
+                <output id="val-month" class="mono">61 (2027-01)</output>
+              </div>
+              <input id="input-month" type="range" min="61" max="72" step="1" value="61" />
+              <span class="slider-hint">Captures organic linear growth over time</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-tv">TV Advertising Spend ($k)</label>
+                <output id="val-tv" class="mono">$32.0k</output>
+              </div>
+              <input id="input-tv" type="range" min="10" max="60" step="0.5" value="32" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-digital">Digital Marketing Spend ($k)</label>
+                <output id="val-digital" class="mono">$31.0k</output>
+              </div>
+              <input id="input-digital" type="range" min="10" max="60" step="0.5" value="31" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-discount">Promotional Discount (%)</label>
+                <output id="val-discount" class="mono">10.0%</output>
+              </div>
+              <input id="input-discount" type="range" min="2" max="25" step="0.5" value="10" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-seasonality">Seasonality Index</label>
+                <output id="val-seasonality" class="mono">1.05</output>
+              </div>
+              <input id="input-seasonality" type="range" min="0.78" max="1.22" step="0.01" value="1.05" />
+              <span class="slider-hint">0.78 = off-peak spring · 1.22 = peak holiday demand</span>
+            </div>
+
+            <div class="compare-actions">
+              <button type="button" id="pin-scenario-btn" class="btn btn-sm btn-secondary">Pin as Scenario A</button>
+              <button type="button" id="clear-scenario-btn" class="btn btn-sm btn-ghost" hidden>Clear Pin</button>
+              <span id="pinned-summary" class="pinned-summary">No baseline pinned yet</span>
+            </div>
+          </div>
+
+          <div class="card lab-output">
+            <div class="card-head">
+              <h3>Predicted Sales Output</h3>
+              <span class="status-pill">Live OLS Inference</span>
+            </div>
+
+            <div class="prediction-hero">
+              <span class="pred-label">Estimated Monthly Revenue</span>
+              <div class="pred-number" id="lab-prediction">$262.65k</div>
+              <div class="pred-interval">
+                95% Prediction Interval: <strong id="lab-interval">$254.76k – $270.55k</strong>
+              </div>
+              <div id="scenario-delta" class="scenario-delta" hidden></div>
+            </div>
+
+            <div class="roi-strip">
+              <div class="roi-item">
+                <span>Total Ad Spend</span>
+                <strong id="lab-ad-spend">$63.0k</strong>
+              </div>
+              <div class="roi-item">
+                <span>Gross Revenue / Ad $</span>
+                <strong id="lab-roas">4.17×</strong>
+              </div>
+              <div class="roi-item">
+                <span>CLI Command</span>
+                <button type="button" id="copy-cli-btn" class="text-btn mono mini-cmd" title="Copy CLI command">
+                  <span id="lab-cli">predict.py --tv 32 --digital 31</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contrib-section">
+              <h4>Feature Contribution Breakdown</h4>
+              <div id="lab-breakdown" class="contrib-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channel Sensitivity Curve & Code Explorer -->
+        <div class="lab-bottom-grid reveal">
+          <div class="card">
+            <div class="card-head">
+              <h3>Budget Sensitivity Curve ($10k–$60k)</h3>
+              <span class="badge">Digital vs TV Marginal Lift</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="sensitivity-chart" class="chart-svg" viewBox="0 0 520 260" role="img" aria-label="Marketing Budget Sensitivity Chart"></svg>
+            </div>
+          </div>
+
+          <div class="card code-card">
+            <div class="card-head">
+              <div class="code-tabs" role="tablist" aria-label="Python implementation tabs">
+                <button type="button" class="tab-btn active" data-tab="train">train_model.py</button>
+                <button type="button" class="tab-btn" data-tab="cli">predict.py</button>
+                <button type="button" class="tab-btn" data-tab="server">server.py</button>
+              </div>
+              <button type="button" id="copy-code-btn" class="btn btn-sm btn-secondary">Copy Snippet</button>
+            </div>
+            <pre class="code-block"><code id="code-display"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & About -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">CAPABILITIES &amp; APPROACH</span>
+          <h2>Technical Stack &amp; Modeling Philosophy</h2>
+          <p>
+            Based in <strong>Faridabad, India</strong>, focusing on clean statistical baselines,
+            honest out-of-time validation, and interactive decision-support software.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="card skill-card">
+            <h3>Machine Learning &amp; Statistics</h3>
+            <ul>
+              <li>Ordinary Least Squares &amp; Multivariate Regression</li>
+              <li>Feature Engineering &amp; Cyclical Seasonality Signals</li>
+              <li>Chronological Train/Test Holdout Validation</li>
+              <li>Residual Diagnostics &amp; Prediction Intervals</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <h3>Python &amp; Backend Engineering</h3>
+            <ul>
+              <li>Python 3, NumPy Vectorized Matrix Operations</li>
+              <li>Pandas Data Pipelines &amp; CSV/JSON Serialization</li>
+              <li>Automated Testing with <code>unittest</code></li>
+              <li>REST API &amp; CLI Tooling (<code>http.server</code>, <code>argparse</code>)</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <h3>Interactive Data Visualization</h3>
+            <ul>
+              <li>Custom SVG Time-Series, Parity &amp; Residual Plots</li>
+              <li>In-Browser Matrix Retraining &amp; Scenario Simulators</li>
+              <li>Responsive HTML5, CSS3 &amp; Modular JavaScript</li>
+              <li>Accessible, High-Contrast Analytics Interfaces</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">GET IN TOUCH</span>
+            <h2>Connect with Vansh Berwal</h2>
+            <p>
+              Open to machine learning internships, data science roles, and predictive analytics
+              collaborations. Reach out directly via email or send a message using the form.
+            </p>
+            <div class="contact-links">
+              <div class="contact-pill">
+                <div>
+                  <span>Email</span>
+                  <strong><a href="mailto:berwalvansh498@gmail.com">berwalvansh498@gmail.com</a></strong>
+                </div>
+                <button type="button" id="copy-email-btn" class="btn btn-sm btn-secondary">Copy</button>
+              </div>
+              <div class="contact-pill">
+                <div>
+                  <span>Location</span>
+                  <strong>Faridabad, Haryana, India</strong>
+                </div>
+                <span class="badge">IST (UTC+5:30)</span>
+              </div>
+              <div class="contact-pill">
+                <div>
+                  <span>Featured Repository Module</span>
+                  <strong class="mono">ml_sales_prediction/</strong>
+                </div>
+                <a href="#data-studio" class="btn btn-sm btn-secondary">Inspect</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <label>
+              <span>Your Name</span>
+              <input type="text" id="contact-name" placeholder="Your full name" required />
+            </label>
+            <label>
+              <span>Your Email</span>
+              <input type="email" id="contact-email" placeholder="you@company.com" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="contact-msg" rows="4" placeholder="Tell Vansh about your project, role, or forecasting challenge..." required></textarea>
+            </label>
+            <div class="contact-form-actions">
+              <button type="submit" class="btn btn-primary">Send / Save Inquiry</button>
+              <button type="button" id="gmail-compose-btn" class="btn btn-secondary">Open in Gmail</button>
+              <button type="button" id="copy-inquiry-btn" class="btn btn-ghost">Copy Message</button>
+            </div>
+            <p id="contact-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        © <span id="footer-year">2026</span> Vansh Berwal · Faridabad, India ·
+        <a href="mailto:berwalvansh498@gmail.com">berwalvansh498@gmail.com</a>
+      </p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/model_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
